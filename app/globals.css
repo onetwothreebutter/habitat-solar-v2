@@ -126,4 +126,13 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Tailwind v4 no longer gives buttons a pointer cursor; restore it for clickable controls. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="combobox"],
+  [role="switch"],
+  label[for] {
+    cursor: pointer;
+  }
 }
