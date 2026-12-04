@@ -112,19 +112,22 @@ export default function DonationCalculator() {
   }
 
   return (
-    <Card>
+    <Card className="overflow-hidden border-0 shadow-2xl pt-0">
+      <div className="h-2 bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400" />
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <CardTitle>Donation calculator</CardTitle>
             <CardDescription>Use $0.22 per kg CO2 to estimate your donation.</CardDescription>
           </div>
-          <Calculator className="h-5 w-5 text-emerald-600" aria-hidden="true" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100">
+            <Calculator className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+          </span>
         </div>
       </CardHeader>
       <CardContent className="grid gap-5">
         <Tabs defaultValue="flight" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-2 bg-sky-50">
             <TabsTrigger value="flight" className="flex items-center gap-2">
               <Plane className="h-4 w-4" />
               Flight Lookup
@@ -229,12 +232,16 @@ export default function DonationCalculator() {
             <Switch checked={roundUp} onCheckedChange={setRoundUp} aria-label="Round up donation" />
           </div>
 
-          <div className="grid gap-1">
+          <div className="grid gap-1 rounded-lg bg-gradient-to-r from-amber-50 to-emerald-50 p-4">
             <div className="text-sm text-muted-foreground">Your estimated donation</div>
-            <div className="text-3xl font-bold tabular-nums">{formatCurrency(Math.round(animatedSuggested * 100) / 100)}</div>
+            <div className="text-3xl font-bold tabular-nums text-emerald-700">{formatCurrency(Math.round(animatedSuggested * 100) / 100)}</div>
           </div>
 
-          <Button className="w-full" asChild>
+          <Button
+            size="lg"
+            className="w-full bg-sun text-sun-foreground hover:bg-amber-300 font-semibold shadow-md shadow-amber-500/20"
+            asChild
+          >
             <a href="https://bit.ly/habitatbuildsgreen" target="_blank" rel="noopener noreferrer">
               Donate now
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
