@@ -47,7 +47,7 @@ export default function ClientPage() {
           <div className="space-y-6">
             <h1 className="text-3xl md:text-5xl font-bold leading-tight text-sky-950">
               Want to offset <span className="text-sky-600">CO₂</span> from a flight and help an{" "}
-              <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
                 Iowa family
               </span>
               ?
